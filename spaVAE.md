@@ -34,7 +34,7 @@ Wrapping script to run spaVAE model.
 **--denoised_counts_file:** file name to output denoised counts, default = denoised_mean.txt.<br/>
 **--device:** pytorch device, default = cuda.<br/>
 
-The most important parameter is **inducing_point_steps** or **inducing_point_nums**, which controls the number of inducing points in the Gaussian process prior. Less number of inducing points would have higher computational efficiency, but more number could capture more complex spatial patterns.
+The most important parameter is **inducing_point_steps** or **inducing_point_nums**, which controls the number of inducing points in the Gaussian process prior. Less number of inducing points would have higher computational efficiency, but more number could capture more complex spatial patterns. If using **inducing_point_steps**, then n_inducing_points = $(\text{inducing\\_point\\_steps}+1)^2$.
 
 ## [spaVAE.py](https://github.com/ttgump/spaVAE/blob/main/src/spaVAE/spaVAE.py)
 
