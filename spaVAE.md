@@ -18,7 +18,7 @@ Wrap script to run spaVAE model.
 **--dropoutE:** dropout probability for encoder, default = 0.<br/>
 **--dropoutD:** dropout probability for decoder, default = 0.<br/>
 **--encoder_layers:** hidden layer sizes of encoder, default = [128, 64, 32].<br/>
-**--z_dim:** size of bottleneck layer, default = 2 for spaVAE and spaMultiVAE, and default = 5 for spaPeakVAE.<br/>
+**--z_dim:** size of bottleneck layer, default = 2.<br/>
 **--decoder_layers:** hidden layer sizes of decoder, default = [32].<br/>
 **--beta:** coefficient of the reconstruction loss, default = 20.<br/>
 **--num_samples:** number of samplings of the posterior distribution of latent embedding during training, default = 1.<br/>
