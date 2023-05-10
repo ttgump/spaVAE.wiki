@@ -38,19 +38,16 @@ The most critical parameter is **inducing_point_steps** or **inducing_point_nums
 
 ## [spaPeakVAE.py](https://github.com/ttgump/spaVAE/blob/main/src/spaPeakVAE/spaPeakVAE.py)
 
-Main model functions of spaVAE.
+Main model functions of spaPeakVAE.
 
 ### forward:
 
 Forward pass.
 
 PARAMETERS:<br/>
-- **x**: tensor, mini-batch of spatial positions. <br/>
-- **y**: tensor, mini-batch of preprocessed counts.<br/>
-- **raw_y**: tensor, mini-batch of raw counts.<br/>
-- **size_factor**: tensor, mini-batch of size factors.<br/>
+- **x**: tensor, mini-batch of spatial locations. <br/>
+- **y**: tensor, mini-batch of preprocessed (binarized) counts.<br/>
 - **num_samples**: tensor, number of samplings of the posterior distribution of latent embedding.<br/>
-- **raw_y** and **size_factor** are used for NB likelihood.<br/>
 
 RETURNS:<br/>
 - Tuple of tensors need for model training.
@@ -61,7 +58,7 @@ Return latent representation of each spot.
 
 PARAMETERS:<br/>
 - **X**: numpy array, shape (n_spots, 2), location information. <br/>
-- **Y**: numpy array, shape (n_spots, n_genes), preprocessed count matrix. <br/>
+- **Y**: numpy array, shape (n_spots, n_peaks), preprocessed count matrix. <br/>
 - **batch_size**: default = 512, mini-batch size for data loading into mode. <br/>
 
 RETURNS:<br/>
@@ -73,7 +70,7 @@ Return denoised counts (decoded) for each spot.
 
 PARAMETERS:<br/>
 - **X**: numpy array, shape (n_spots, 2), location information. <br/>
-- **Y**: numpy array, shape (n_spots, n_genes), preprocessed count matrix. <br/>
+- **Y**: numpy array, shape (n_spots, n_peaks), preprocessed count matrix. <br/>
 - **n_samples**: number of samplings of the posterior distribution of latent embedding. The denoised counts are average of the samplings. <br/>
 - **batch_size**: default = 512, mini-batch size for data loading into mode. <br/>
 
@@ -87,7 +84,7 @@ Return imputed latent representation and denoised counts (decoded) for each test
 PARAMETERS:<br/>
 - **X_test**: numpy array, shape (n_test_spots, 2), location information of testing spots. <br/>
 - **X_train**: numpy array, shape (n_test_spots, 2), location information of training spots. <br/>
-- **Y_train**: numpy array, shape (n_spots, n_genes), preprocessed count matrix of training spots. <br/>
+- **Y_train**: numpy array, shape (n_spots, n_peaks), preprocessed count matrix of training spots. <br/>
 - **n_samples**: number of samplings of the posterior distribution of latent embedding. The denoised counts are average of the samplings. <br/>
 - **batch_size**: default = 512, mini-batch size for data loading into mode. <br/>
 
@@ -95,9 +92,9 @@ RETURNS:<br/>
 - Numpy array, latent representation for each testing spot.
 - Numpy array, denoised counts (decoded) for each testing spot.
 
-### differential_expression:
+### differential_accessibility:
 
-Differential expression (DE) analysis method. DE compares group1 vs group2.
+Differential accessibility (DA) analysis method. DA compares group1 vs group2.
 
 PARAMETERS:<br/>
 - **group1_idx**: spot index of group 1. <br/>
@@ -105,14 +102,13 @@ PARAMETERS:<br/>
 - **num_denoise_samples**: default = 10,000, number of samplings in each group. <br/>
 - **batch_size**: default = 512, mini-batch size for data loading into mode. <br/>
 - **pos**: numpy array, shape (n_spots, 2), location information. <br/>
-- **ncounts**: numpy array, shape (n_spots, n_genes), preprocessed count matrix. <br/>
-- **gene_name**: numpy array, shape (n_genes), string array of gene names. <br/>
-- **raw_counts**:  numpy array, shape (n_spots, n_genes), raw count matrix. <br/>
+- **ncounts**: numpy array, shape (n_spots, n_peakss), preprocessed count matrix. <br/>
+- **peak_name**: numpy array, shape (n_peakss), string array of peak names. <br/>
 - **n_samples**: number of samplings of the posterior distribution of latent embedding. The denoised counts are average of the samplings. <br/>
 - **estimate_pseudocount**: default = True, whether to estimate pseudocount from data. If not, pseudocount = 0.01 <br/>
 
 RETURNS:<br/>
-- Pandas dataframe. Columns are "LFC": estimated log fold change; "denoised_mean1": average of denoised (decoded) counts of group1; "denoised_mean2": average of denoised (decoded) counts of group2; "raw_mean1": average of raw counts of group1; "raw_mean2": average of raw counts of group2. Row names are gene names. LFC can be used to prioritize DE genes.
+- Pandas dataframe. Columns are "LFC": estimated log fold change; "denoised_mean1": average of denoised (decoded) counts of group1; "denoised_mean2": average of denoised (decoded) counts of group2; "raw_mean1": average of raw counts of group1; "raw_mean2": average of raw counts of group2. Row names are gene peaks. LFC can be used to prioritize DA peaks.
 
 ### train_model:
 
@@ -120,9 +116,7 @@ Model training function.
 
 PARAMETERS:<br/>
 - **pos**: numpy array, shape (n_spots, 2), location information. <br/>
-- **ncounts**: numpy array, shape (n_spots, n_genes), preprocessed count matrix. <br/>
-- **raw_counts**: numpy array, shape (n_spots, n_genes), raw count matrix. <br/>
-- **size_factor**: numpy array, shape (n_spots), the size factor of each spot, which is need for the NB loss. <br/>
+- **ncounts**: numpy array, shape (n_spots, n_peaks), preprocessed count matrix. <br/>
 - **lr**: default = 0.001, learning rate for AdamW optimizer. <br/>
 - **weight_decay**: default = 0.001, weight decay for AdamW optimizer. <br/>
 - **maxiter**: default = 2000, maximum number of iterations. <br/>
@@ -130,7 +124,7 @@ PARAMETERS:<br/>
 - **model_weights**: default = "model.pt", file name to save the model weights. <br/>
 - **print_kernel_scale**: default = True, whether to print current kernel scale during training steps. <br/>
 
-## [SVGP.py](https://github.com/ttgump/spaVAE/blob/main/src/spaVAE/SVGP.py)
+## [SVGP.py](https://github.com/ttgump/spaVAE/blob/main/src/spaPeakVAE/SVGP.py)
 
 Sparse variational Gaussian process.
 
@@ -174,7 +168,7 @@ RETURN:<br/>
 - mean_vector, B: $\boldsymbol{m}_b^l$ and $\boldsymbol{B}_b^l$ in equation (6). <br/>
 - mu_hat, A_hat: $\boldsymbol{\mu}_b^l$ and $\boldsymbol{A}_b^l$ in equation (3). <br/>
 
-## [kernel.py](https://github.com/ttgump/spaVAE/blob/main/src/spaVAE/kernel.py)
+## [kernel.py](https://github.com/ttgump/spaVAE/blob/main/src/spaPeakVAE/kernel.py)
 
 Kernel functions.
 
