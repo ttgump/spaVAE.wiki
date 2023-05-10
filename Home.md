@@ -19,7 +19,7 @@ PARAMETERS:<br/>
 RETURNS:<br/>
 - Tuple of tensors need for model training.
 
-### [batching_latent_samples](https://github.com/ttgump/spaVAE/blob/ddabb8145abe1ec14e7176f02fca44c94f0d95e4/src/spaVAE/spaVAE.py#LL152C9-L152C32):
+#### [batching_latent_samples](https://github.com/ttgump/spaVAE/blob/ddabb8145abe1ec14e7176f02fca44c94f0d95e4/src/spaVAE/spaVAE.py#LL152C9-L152C32):
 
 Return latent representation of spots.
 
