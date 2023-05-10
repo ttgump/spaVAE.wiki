@@ -45,7 +45,7 @@ Main model functions of spaVAE_Batch.
 Forward pass.
 
 PARAMETERS:<br/>
-- **x**: tensor, mini-batch of spatial positions. <br/>
+- **x**: tensor, mini-batch of spatial locations. <br/>
 - **y**: tensor, mini-batch of preprocessed counts.<br/>
 - **batch**: mini-batch of one-hot encoded batch IDs.<br/>
 - **raw_y**: tensor, mini-batch of raw counts.<br/>
