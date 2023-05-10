@@ -2,12 +2,12 @@
 
 Detailed documents of API functions in source code folders.
 
-## [src/spaVAE](https://github.com/ttgump/spaVAE/wiki/src-spaVAE)
+## [src/spaVAE](https://github.com/ttgump/spaVAE/wiki/spaVAE)
 
-## [src/spaVAE_Batch](https://github.com/ttgump/spaVAE/wiki/src-spaVAE_Batch)
+## [src/spaVAE_Batch](https://github.com/ttgump/spaVAE/wiki/spaVAE_Batch)
 
-## [src/spaLDVAE](https://github.com/ttgump/spaVAE/wiki/src-spaLDVAE)
+## [src/spaLDVAE](https://github.com/ttgump/spaVAE/wiki/spaLDVAE)
 
-## [src/spaPeakVAE](https://github.com/ttgump/spaVAE/wiki/src-spaPeakVAE)
+## [src/spaPeakVAE](https://github.com/ttgump/spaVAE/wiki/spaPeakVAE)
 
-## [src/spaMultiVAE](https://github.com/ttgump/spaVAE/wiki/src-spaMultiVAE)
+## [src/spaMultiVAE](https://github.com/ttgump/spaVAE/wiki/spaMultiVAE)
