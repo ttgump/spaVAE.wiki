@@ -72,7 +72,7 @@ Return denoised counts (decoded) for each spot.
 PARAMETERS:<br/>
 - **X**: numpy array, shape (n_spots, 2), location information. <br/>
 - **Y**: numpy array, shape (n_spots, n_genes), preprocessed count matrix. <br/>
-- **n_samples**: Number of samplings of the posterior distribution of latent embedding. The denoised counts are average of the samplings. <br/>
+- **n_samples**: number of samplings of the posterior distribution of latent embedding. The denoised counts are average of the samplings. <br/>
 - **batch_size**: default = 512, mini-batch size for data loading into mode. <br/>
 
 RETURNS:<br/>
@@ -86,7 +86,7 @@ PARAMETERS:<br/>
 - **X_test**: numpy array, shape (n_test_spots, 2), location information of testing spots. <br/>
 - **X_train**: numpy array, shape (n_test_spots, 2), location information of training spots. <br/>
 - **Y_train**: numpy array, shape (n_spots, n_genes), preprocessed count matrix of training spots. <br/>
-- **n_samples**: Number of samplings of the posterior distribution of latent embedding. The denoised counts are average of the samplings. <br/>
+- **n_samples**: number of samplings of the posterior distribution of latent embedding. The denoised counts are average of the samplings. <br/>
 - **batch_size**: default = 512, mini-batch size for data loading into mode. <br/>
 
 RETURNS:<br/>
@@ -95,4 +95,35 @@ RETURNS:<br/>
 
 ### differential_expression:
 
+Differential expression (DE) analysis method. DE compares group1 vs group2.
 
+PARAMETERS:<br/>
+- **group1_idx**: spot index of group 1. <br/>
+- **group2_idx**: spot index of group 2. <br/>
+- **num_denoise_samples**: default = 10,000, number of samplings in each group. <br/>
+- **batch_size**: default = 512, mini-batch size for data loading into mode. <br/>
+- **pos**: numpy array, shape (n_spots, 2), location information. <br/>
+- **ncounts**: numpy array, shape (n_spots, n_genes), preprocessed count matrix. <br/>
+- **gene_name**: numpy array, shape (n_genes), string array of gene names. <br/>
+- **raw_counts**:  numpy array, shape (n_spots, n_genes), raw count matrix. <br/>
+- **n_samples**: number of samplings of the posterior distribution of latent embedding. The denoised counts are average of the samplings. <br/>
+- **estimate_pseudocount**: default = True, whether to estimate pseudocount from data. If not, pseudocount = 0.01 <br/>
+
+RETURNS:<br/>
+- Pandas dataframe. Columns are "LFC": estimated log fold change; "denoised_mean1": average of denoised (decoded) counts of group1; "denoised_mean2": average of denoised (decoded) counts of group2; "raw_mean1": average of raw counts of group1; "raw_mean2": average of raw counts of group2. Row names are gene names. LFC can be used to prioritize DE genes.
+
+### train_model:
+
+Model training function.
+
+PARAMETERS:<br/>
+- **pos**: numpy array, shape (n_spots, 2), location information. <br/>
+- **ncounts**: numpy array, shape (n_spots, n_genes), preprocessed count matrix. <br/>
+- **raw_counts**: numpy array, shape (n_spots, n_genes), raw count matrix. <br/>
+- **size_factor**: numpy array, shape (n_spots), the size factor of each spot, which is need for the NB loss. <br/>
+- **lr**: default = 0.001, learning rate for AdamW optimizer. <br/>
+- **weight_decay**: default = 0.001, weight decay for AdamW optimizer. <br/>
+- **maxiter**: default = 2000, maximum number of iterations. <br/>
+- **save_model**: default = True, whether to save the model weights. <br/>
+- **model_weights**: default = "model.pt", file name to save the model weights. <br/>
+- **print_kernel_scale**: default = True, whether to print current kernel scale during training steps. <br/>
