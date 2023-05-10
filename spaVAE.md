@@ -136,7 +136,7 @@ Sparse variational Gaussian process.
 
 ### kernel_matrix:
 
-Computes GP kernel matrix K(x, y).
+Computes GP kernel matrix $K(x, y)$.
 
 PARAMETERS:<br/>
 - **x**: tensor, position vector x. <br/>
@@ -189,8 +189,8 @@ Cauchy kernel.
 
 Batched version of Cauchy kernel (integrating different batches).
 
-- **forward**: calculate $x_{batch}y_{batch}K(x,y)$. $x_{batch}$ and $y_{batch}$ are one-hot encoded batch index, and x, y are auxiliary (location) information. <br/>
-- **forward_diag**: calculate diagonal elements of $x_{batch}y_{batch}K(x,y)$. $x_{batch}$ and $y_{batch}$ are one-hot encoded batch index, and x, y are auxiliary (location) information. <br/>
+- **forward**: calculate $x_{batch}y_{batch}K(x,y)$. x, y are auxiliary (location) information, and sample_x, sample_y are one-hot encoded batch index. <br/>
+- **forward_diag**: calculate diagonal elements of x, y are auxiliary (location) information, and sample_x, sample_y are one-hot encoded batch index. <br/>
 
 ### EQKernel:
 
@@ -203,5 +203,5 @@ Exponentiated quadratic kernel.
 
 Batched version of exponentiated quadratic kernel (integrating different batches).
 
-- **forward**: calculate $x_{batch}y_{batch}K(x,y)$. $x_{batch}$ and $y_{batch}$ are one-hot encoded batch index, and x, y are auxiliary (location) information. <br/>
-- **forward_diag**: calculate diagonal elements of $x_{batch}y_{batch}K(x,y)$. $x_{batch}$ and $y_{batch}$ are one-hot encoded batch index, and x, y are auxiliary (location) information. <br/>
+- **forward**: calculate $x_{batch}y_{batch}K(x,y)$. x, y are auxiliary (location) information, and sample_x, sample_y are one-hot encoded batch index. <br/>
+- **forward_diag**: calculate diagonal elements of $x_{batch}y_{batch}K(x,y)$. x, y are auxiliary (location) information, and sample_x, sample_y are one-hot encoded batch index. <br/>
