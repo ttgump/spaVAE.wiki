@@ -4,7 +4,7 @@ spaVAE is the dependency-aware deep generative model for spatially resolved tran
 
 ## [run_spaVAE.py](https://github.com/ttgump/spaVAE/blob/main/src/spaVAE/run_spaVAE.py)
 
-Wrapping script to run spaVAE model.
+Wrap script to run spaVAE model.
 
 ### Parameters:
 
@@ -34,7 +34,7 @@ Wrapping script to run spaVAE model.
 **--denoised_counts_file:** file name to output denoised counts, default = denoised_mean.txt.<br/>
 **--device:** pytorch device, default = cuda.<br/>
 
-The most important parameter is **inducing_point_steps** or **inducing_point_nums**, which controls the number of inducing points in the Gaussian process prior. Less number of inducing points would have higher computational efficiency, but more number could capture more complex spatial patterns. If using **inducing_point_steps**, then n_inducing_points = $(\text{inducing\\_point\\_steps}+1)^2$.
+The most critical parameter is **inducing_point_steps** or **inducing_point_nums**, which controls the number of inducing points in the Gaussian process prior. Less number of inducing points would have higher computational efficiency, but more number could capture more complex spatial patterns. If using **inducing_point_steps**, then n_inducing_points = $(\text{inducing\\_point\\_steps}+1)^2$.
 
 ## [spaVAE.py](https://github.com/ttgump/spaVAE/blob/main/src/spaVAE/spaVAE.py)
 
@@ -55,12 +55,44 @@ RETURNS:<br/>
 
 ### batching_latent_samples:
 
-Return latent representation of spots.
+Return latent representation of each spot.
 
 PARAMETERS:<br/>
 - **X**: numpy array, shape (n_spots, 2), location information. <br/>
-- **Y**: numpy array, shape (n_spots, n_genes), preprocessed count matrix.. <br/>
+- **Y**: numpy array, shape (n_spots, n_genes), preprocessed count matrix. <br/>
 - **batch_size**: default = 512, mini-batch size for data loading into mode. <br/>
 
 RETURNS:<br/>
 - Numpy array, low-dimensional representation for each spot.
+
+### batching_denoise_counts:
+
+Return denoised counts (decoded) for each spot.
+
+PARAMETERS:<br/>
+- **X**: numpy array, shape (n_spots, 2), location information. <br/>
+- **Y**: numpy array, shape (n_spots, n_genes), preprocessed count matrix. <br/>
+- **n_samples**: Number of samplings of the posterior distribution of latent embedding. The denoised counts are average of the samplings. <br/>
+- **batch_size**: default = 512, mini-batch size for data loading into mode. <br/>
+
+RETURNS:<br/>
+- Numpy array, denoised counts (decoded) for each spot.
+
+### batching_predict_samples:
+
+Return imputed latent representation and denoised counts (decoded) for each testing (unseen) spot.
+
+PARAMETERS:<br/>
+- **X_test**: numpy array, shape (n_test_spots, 2), location information of testing spots. <br/>
+- **X_train**: numpy array, shape (n_test_spots, 2), location information of training spots. <br/>
+- **Y_train**: numpy array, shape (n_spots, n_genes), preprocessed count matrix of training spots. <br/>
+- **n_samples**: Number of samplings of the posterior distribution of latent embedding. The denoised counts are average of the samplings. <br/>
+- **batch_size**: default = 512, mini-batch size for data loading into mode. <br/>
+
+RETURNS:<br/>
+- Numpy array, latent representation for each testing spot.
+- Numpy array, denoised counts (decoded) for each testing spot.
+
+### differential_expression:
+
+
