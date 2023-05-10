@@ -1,8 +1,14 @@
 # src/spaVAE
 
-## spaVAE.py
+spaVAE is the dependency-aware deep generative model for spatially resolved transcriptomics (SRT) data.
 
-### [forward](https://github.com/ttgump/spaVAE/blob/ddabb8145abe1ec14e7176f02fca44c94f0d95e4/src/spaVAE/spaVAE.py#LL56C9-L56C16):
+
+## [run_spaVAE.py](https://github.com/ttgump/spaVAE/blob/main/src/spaVAE/run_spaVAE.py)
+
+
+## [spaVAE.py](https://github.com/ttgump/spaVAE/blob/main/src/spaVAE/spaVAE.py)
+
+### forward:
 
 Forward pass.
 
@@ -17,7 +23,7 @@ PARAMETERS:<br/>
 RETURNS:<br/>
 - Tuple of tensors need for model training.
 
-### [batching_latent_samples](https://github.com/ttgump/spaVAE/blob/ddabb8145abe1ec14e7176f02fca44c94f0d95e4/src/spaVAE/spaVAE.py#LL152C9-L152C32):
+### batching_latent_samples:
 
 Return latent representation of spots.
 
