@@ -38,6 +38,8 @@ The most critical parameter is **inducing_point_steps** or **inducing_point_nums
 
 ## [spaVAE.py](https://github.com/ttgump/spaVAE/blob/main/src/spaVAE/spaVAE.py)
 
+Main model functions of spaVAE.
+
 ### forward:
 
 Forward pass.
@@ -127,3 +129,79 @@ PARAMETERS:<br/>
 - **save_model**: default = True, whether to save the model weights. <br/>
 - **model_weights**: default = "model.pt", file name to save the model weights. <br/>
 - **print_kernel_scale**: default = True, whether to print current kernel scale during training steps. <br/>
+
+## [SVGP.py](https://github.com/ttgump/spaVAE/blob/main/src/spaVAE/SVGP.py)
+
+Sparse variational Gaussian process.
+
+### kernel_matrix:
+
+Computes GP kernel matrix K(x, y).
+
+PARAMETERS:<br/>
+- **x**: tensor, position vector x. <br/>
+- **y**: tensor, position vector y. <br/>
+- **diag_only**: whether or not to only compute diagonal terms of the kernel matrix. <br/>
+
+RETURN:<br/>
+- kernel matrix
+
+### variational_loss:
+
+Compute variational loss of Gaussian process ($L_H$ in the equation (2)) for the current mini-batch data.
+
+PARAMETERS:<br/>
+- **x**: tensor, shape (batch, 2), auxiliary (location) information for current batch. <br/>
+- **y**: tensor, shape (batch, 1), latent mean vector for current dimension, output by the encoder network. <br/>
+- **noise**: tensor, shape (batch, 1), latent variance vector for current dimension, output by the encoder network. <br/>
+- **mu_hat**: tensor, posterior mean for current dimension (equation (3)). <br/>
+- **A_hat**: tensor, (diagonal of) posterior covariance matrix for current dimension (equation (3)). <br/>
+
+RETURN:<br/>
+- sum_term, KL_term (variational loss = sum term + KL term)
+
+### approximate_posterior_params:
+
+Compute posterior parameters for the current mini-batch data ($\boldsymbol{\mu}_b^l$ and $\boldsymbol{A}_b^l$ in equation (3))
+
+PARAMETERS:<br/>
+- **index_points_test**: tensor, testing set of auxiliary (location) information. <br/>
+- **index_points_train**: tensor, training set of auxiliary (location) information. <br/>
+- **y**: tensor, shape (batch, 1), latent mean vector for current dimension, output by the encoder network. <br/>
+- **noise**: tensor, shape (batch, 1), latent variance vector for current dimension, output by the encoder network. <br/>
+
+RETURN:<br/>
+- mean_vector, B: $\boldsymbol{m}_b^l$ and $\boldsymbol{B}_b^l$ in equation (6). <br/>
+- mu_hat, A_hat: $\boldsymbol{\mu}_b^l$ and $\boldsymbol{A}_b^l$ in equation (3). <br/>
+
+## [kernel.py](https://github.com/ttgump/spaVAE/blob/main/src/spaVAE/kernel.py)
+
+Kernel functions.
+
+### CauchyKernel:
+
+Cauchy kernel.
+
+- **forward**: calculate $K(x,y)$. x, y are auxiliary (location) information. <br/>
+- **forward_diag**: calculate diagonal elements of $K(x,y)$. x, y are auxiliary (location) information. <br/>
+
+### BatchedCauchyKernel:
+
+Batched version of Cauchy kernel (integrating different batches).
+
+- **forward**: calculate $x_{batch}y_{batch}K(x,y)$. $x_{batch}$ and $y_{batch}$ are one-hot encoded batch index, and x, y are auxiliary (location) information. <br/>
+- **forward_diag**: calculate diagonal elements of $x_{batch}y_{batch}K(x,y)$. $x_{batch}$ and $y_{batch}$ are one-hot encoded batch index, and x, y are auxiliary (location) information. <br/>
+
+### EQKernel:
+
+Exponentiated quadratic kernel.
+
+- **forward**: calculate $K(x,y)$. x, y are auxiliary (location) information. <br/>
+- **forward_diag**: calculate diagonal elements of $K(x,y)$. x, y are auxiliary (location) information. <br/>
+
+### BatchedEQKernel:
+
+Batched version of exponentiated quadratic kernel (integrating different batches).
+
+- **forward**: calculate $x_{batch}y_{batch}K(x,y)$. $x_{batch}$ and $y_{batch}$ are one-hot encoded batch index, and x, y are auxiliary (location) information. <br/>
+- **forward_diag**: calculate diagonal elements of $x_{batch}y_{batch}K(x,y)$. $x_{batch}$ and $y_{batch}$ are one-hot encoded batch index, and x, y are auxiliary (location) information. <br/>
