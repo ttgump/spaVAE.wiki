@@ -45,7 +45,7 @@ Main model functions of spaVAE.
 Forward pass.
 
 PARAMETERS:<br/>
-- **x**: tensor, mini-batch of spatial positions. <br/>
+- **x**: tensor, mini-batch of spatial locations. <br/>
 - **y**: tensor, mini-batch of preprocessed counts.<br/>
 - **raw_y**: tensor, mini-batch of raw counts.<br/>
 - **size_factor**: tensor, mini-batch of size factors.<br/>
