@@ -50,7 +50,7 @@ Wrap script to run spaLDVAE model for spatial ATAC-seq data.
 **--noise:** coefficient of random Gaussian noise for the encoder, default = 0.<br/>
 **--dropoutE:** dropout probability for encoder, default = 0.<br/>
 **--dropoutD:** dropout probability for decoder, default = 0.<br/>
-**--encoder_layers:** hidden layer sizes of encoder, default = [[512, 256, 128].<br/>
+**--encoder_layers:** hidden layer sizes of encoder, default = [512, 256, 128].<br/>
 **--z_dim:** size of bottleneck layer, default = 5.<br/>
 **--beta:** coefficient of the reconstruction loss, default = 1.<br/>
 **--num_samples:** number of samplings of the posterior distribution of latent embedding during training, default = 1.<br/>
