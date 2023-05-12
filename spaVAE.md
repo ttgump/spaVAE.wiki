@@ -36,6 +36,8 @@ Wrap script to run spaVAE model.
 
 The most critical parameter is **inducing_point_steps** or **inducing_point_nums**, which controls the number of inducing points in the Gaussian process prior. Less number of inducing points would have higher computational efficiency, but more number could capture more complex spatial patterns. If using **inducing_point_steps**, then n_inducing_points = $(\text{inducing\\_point\\_steps}+1)^2$.
 
+If your SRT has simple spatial patterns, for example, in the human DLPFC samples, there are only 7 brain layers, or small sample size (100 - 200 spots), you can consider to use a small number of inducing points (50 - 100). If the SRT data has complex spatial patterns or large sample size (e.g., mouse hippocampus data), please consider to use a large number of inducing points (100 - 400).
+
 ## [spaVAE.py](https://github.com/ttgump/spaVAE/blob/main/src/spaVAE/spaVAE.py)
 
 Main model functions of spaVAE.
