@@ -117,10 +117,10 @@ PARAMETERS:<br/>
 - **gene_name**: numpy array, shape (n_genes), string array of gene names. <br/>
 - **raw_counts**:  numpy array, shape (n_spots, n_genes), raw count matrix. <br/>
 - **n_samples**: number of samplings of the posterior distribution of latent embedding. The denoised counts are average of the samplings. <br/>
-- **estimate_pseudocount**: default = True, whether to estimate pseudocount from data. If not, pseudocount = 0.01 <br/>
+- **estimate_pseudocount**: default = True, whether to estimate pseudocount from data. If not, pseudocount = 0.05 <br/>
 
 RETURNS:<br/>
-- Pandas dataframe. Columns are "LFC": estimated log fold change; "denoised_mean1": average of denoised (decoded) counts of group1; "denoised_mean2": average of denoised (decoded) counts of group2; "raw_mean1": average of raw counts of group1; "raw_mean2": average of raw counts of group2. Row names are gene names. LFC can be used to prioritize DE genes.
+- Pandas dataframe. Columns are "LFC": estimated group-wise log fold change; "mean_LFC": mean of pairwise log fold change; "median_LFC": median of pairwise log fold change; "sd_LFC": standard deviation of pairwise log fold change; "prob_DE": DE probability; "prob_not_DE": EE probability; "bayes_factor": Bayes factor = log(DE probability/EE probability); "denoised_mean1": average of denoised (decoded) counts of group1; "denoised_mean2": average of denoised (decoded) counts of group2; "raw_mean1": average of raw counts of group1; "raw_mean2": average of raw counts of group2. Row names are gene names. LFC can be used to prioritize DE genes.
 
 ### train_model:
 
@@ -133,7 +133,8 @@ PARAMETERS:<br/>
 - **size_factor**: numpy array, shape (n_spots), the size factor of each spot, which is need for the NB loss. <br/>
 - **lr**: default = 0.001, learning rate for AdamW optimizer. <br/>
 - **weight_decay**: default = 0.001, weight decay for AdamW optimizer. <br/>
-- **maxiter**: default = 2000, maximum number of iterations. <br/>
+- **maxiter**: default = 5000, maximum number of iterations. <br/>
+- **patience**: default = 200, Patience for early stopping. <br/>
 - **save_model**: default = True, whether to save the model weights. <br/>
 - **model_weights**: default = "model.pt", file name to save the model weights. <br/>
 - **print_kernel_scale**: default = True, whether to print current kernel scale during training steps. <br/>
