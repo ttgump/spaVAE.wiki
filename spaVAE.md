@@ -10,17 +10,23 @@ Wrap script to run spaVAE model.
 
 **--data_file:** data file name.<br/>
 **--select_genes:** number of selected genes for analysis, default = 0 means no filtering.  It will use the mean-variance relationship to select informative genes.<br/>
-**--batch_size:** mini-batch size, default = 512.<br/>
-**--maxiter:** number of max training iterations, default = 2000.<br/>
+**--batch_size:** mini-batch size, default = "auto", which means if sample size <= 1024 then batch size = 128, if 1024 < sample size <= 2048 then batch size = 256, if sample size > 2048 then batch size = 512.<br/>
+**--maxiter:** number of max training iterations, default = 5000.<br/>
+**--train_size:** proportion of training set, others will be validating set, default = 0.95.<br/>
+**--patience:** patience of early stopping when using validating set, default = 200.<br/>
 **--lr:** learning rate, default = 1e-3.<br/>
-**--weight_decay:** weight decay coefficient, default = 1e-2.<br/>
+**--weight_decay:** weight decay coefficient, default = 1e-6.<br/>
 **--noise:** coefficient of random Gaussian noise for the encoder, default = 0.<br/>
 **--dropoutE:** dropout probability for encoder, default = 0.<br/>
 **--dropoutD:** dropout probability for decoder, default = 0.<br/>
-**--encoder_layers:** hidden layer sizes of encoder, default = [128, 64, 32].<br/>
-**--z_dim:** size of bottleneck layer, default = 2.<br/>
-**--decoder_layers:** hidden layer sizes of decoder, default = [32].<br/>
-**--beta:** coefficient of the reconstruction loss, default = 20.<br/>
+**--encoder_layers:** hidden layer sizes of encoder, default = [128, 64].<br/>
+**--GP_dim:** dimension of the latent Gaussian process embedding, default = 2.<br/>
+**--Normal_dim:** dimension of the latent standard Gaussian embedding, default = 8.<br/>
+**--decoder_layers:** hidden layer sizes of decoder, default = [128].<br/>
+**--init_beta:** initial coefficient of the KL loss, default = 10.<br/>
+**--min_beta:** minimal coefficient of the KL loss, default = 4.<br/>
+**--max_beta:** maximal coefficient of the KL loss, default = 25. min_beta, max_beta, and KL_loss are used for dynamic VAE algorithm.
+**--KL_loss:** desired KL_divergence value (GP and standard normal combined), default = 0.025.<br/>
 **--num_samples:** number of samplings of the posterior distribution of latent embedding during training, default = 1.<br/>
 **--fix_inducing_points:** fixed or trainable inducing points, default = True, which means inducing points are fixed.<br/>
 **--grid_inducing_points:** whether to use 2D grid inducing points or k-means centroids of positions as inducing points, default = True. "True" for 2D grid, "False" for k-means centroids.<br/>
