@@ -157,14 +157,14 @@ RETURN:<br/>
 
 ### variational_loss:
 
-Compute variational loss of Gaussian process ($L_H$ in the equation (2)) for the current mini-batch data.
+Compute variational loss of Gaussian process ($L_H$ in the equation (4)) for the current mini-batch data.
 
 PARAMETERS:<br/>
 - **x**: tensor, shape (batch, 2), auxiliary (location) information for current batch. <br/>
 - **y**: tensor, shape (batch, 1), latent mean vector for current dimension, output by the encoder network. <br/>
 - **noise**: tensor, shape (batch, 1), latent variance vector for current dimension, output by the encoder network. <br/>
-- **mu_hat**: tensor, posterior mean for current dimension (equation (3)). <br/>
-- **A_hat**: tensor, (diagonal of) posterior covariance matrix for current dimension (equation (3)). <br/>
+- **mu_hat**: tensor, posterior mean for current dimension (equation (5)). <br/>
+- **A_hat**: tensor, (diagonal of) posterior covariance matrix for current dimension (equation (5)). <br/>
 
 RETURN:<br/>
 - sum_term, KL_term (variational loss = sum term + KL term)
