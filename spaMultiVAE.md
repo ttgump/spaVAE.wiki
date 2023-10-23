@@ -11,18 +11,24 @@ Wrap script to run spaMultiVAE model.
 **--data_file:** data file name.<br/>
 **--select_genes:** number of selected genes for analysis, default = 0 means no filtering.  It will use the mean-variance relationship to select informative genes.<br/>
 **--select_proteins:** number of selected proteins for analysis, default = 0 means no filtering.  It will use the mean-variance relationship to select informative genes.<br/>
-**--batch_size:** mini-batch size, default = 512.<br/>
-**--maxiter:** number of max training iterations, default = 2000.<br/>
-**--lr:** learning rate, default = 1e-3.<br/>
-**--weight_decay:** weight decay coefficient, default = 1e-2.<br/>
+**--batch_size:** mini-batch size, default = "auto", which means if sample size <= 1024 then batch size = 128, if 1024 < sample size <= 2048 then batch size = 256, if sample size > 2048 then batch size = 512.<br/>
+**--maxiter:** number of max training iterations, default = 5000.<br/>
+**--train_size:** proportion of training set, others will be validating set, default = 0.95.<br/>
+**--patience:** patience of early stopping when using validating set, default = 200.<br/>
+**--lr:** learning rate, default = 5e-3.<br/>
+**--weight_decay:** weight decay coefficient, default = 1e-6.<br/>
 **--noise:** coefficient of random Gaussian noise for the encoder, default = 0.<br/>
 **--dropoutE:** dropout probability for encoder, default = 0.<br/>
 **--dropoutD:** dropout probability for decoder, default = 0.<br/>
-**--encoder_layers:** hidden layer sizes of encoder, default = [128, 64, 32].<br/>
-**--z_dim:** size of bottleneck layer, default = 2.<br/>
-**--gene_decoder_layers:** hidden layer sizes of gene decoder, default = [32, 64].<br/>
-**--protein_decoder_layers:** hidden layer sizes of protein decoder, default = [32, 32].<br/>
-**--beta:** coefficient of the reconstruction loss, default = 20.<br/>
+**--encoder_layers:** hidden layer sizes of encoder, default = [128, 64].<br/>
+**--GP_dim:** dimension of the latent Gaussian process embedding, default = 2.<br/>
+**--Normal_dim:** dimension of the latent standard Gaussian embedding, default = 8.<br/>
+**--gene_decoder_layers:** hidden layer sizes of gene decoder, default = [128].<br/>
+**--protein_decoder_layers:** hidden layer sizes of protein decoder, default = [128].<br/>
+**--init_beta:** initial coefficient of the KL loss, default = 10.<br/>
+**--min_beta:** minimal coefficient of the KL loss, default = 4.<br/>
+**--max_beta:** maximal coefficient of the KL loss, default = 25. min_beta, max_beta, and KL_loss are used for dynamic VAE algorithm.
+**--KL_loss:** desired KL_divergence value (GP and standard normal combined), default = 0.025.<br/>
 **--num_samples:** number of samplings of the posterior distribution of latent embedding during training, default = 1.<br/>
 **--fix_inducing_points:** fixed or trainable inducing points, default = True, which means inducing points are fixed.<br/>
 **--grid_inducing_points:** whether to use 2D grid inducing points or k-means centroids of positions as inducing points, default = True. "True" for 2D grid, "False" for k-means centroids.<br/>
@@ -120,12 +126,11 @@ PARAMETERS:<br/>
 - **protein_name**: numpy array, shape (n_proteins), string array of protein names. <br/>
 - **raw_gene_counts**:  numpy array, shape (n_spots, n_genes), raw gene count matrix. <br/>
 - **raw_protein_counts**:  numpy array, shape (n_spots, n_proteins), raw protein count matrix. <br/>
-- **n_samples**: number of samplings of the posterior distribution of latent embedding. The denoised counts are average of the samplings. <br/>
-- **estimate_pseudocount**: default = True, whether to estimate pseudocount from data. If not, pseudocount = 0.01 and 0.5 for genes and proteins, respectively. <br/>
+- **estimate_pseudocount**: default = True, whether to estimate pseudocount from data. If not, pseudocount = 0.05 and 0.5 for genes and proteins, respectively. <br/>
 
 RETURNS:<br/>
-- Pandas dataframe for genes. Columns are "LFC": estimated log fold change; "denoised_mean1": average of denoised (decoded) counts of group1; "denoised_mean2": average of denoised (decoded) counts of group2; "raw_mean1": average of raw counts of group1; "raw_mean2": average of raw counts of group2. Row names are gene names. LFC can be used to prioritize DE genes.
-- Pandas dataframe for proteins. Columns are "LFC": estimated log fold change; "denoised_mean1": average of denoised (decoded) counts of group1; "denoised_mean2": average of denoised (decoded) counts of group2; "raw_mean1": average of raw counts of group1; "raw_mean2": average of raw counts of group2. Row names are protein names. LFC can be used to prioritize DE proteins.
+- Pandas dataframe for genes. Columns are "LFC": estimated group-wise log fold change; "mean_LFC": mean of pairwise log fold change; "median_LFC": median of pairwise log fold change; "sd_LFC": standard deviation of pairwise log fold change; "prob_DE": DE probability; "prob_not_DE": EE probability; "bayes_factor": Bayes factor = log(DE probability/EE probability); "denoised_mean1": average of denoised (decoded) counts of group1; "denoised_mean2": average of denoised (decoded) counts of group2; "raw_mean1": average of raw counts of group1; "raw_mean2": average of raw counts of group2. Row names are gene names. Bayes factor and LFC can be used to prioritize DE genes.
+- Pandas dataframe for proteins. Columns are "LFC": estimated group-wise log fold change; "mean_LFC": mean of pairwise log fold change; "median_LFC": median of pairwise log fold change; "sd_LFC": standard deviation of pairwise log fold change; "prob_DE": DE probability; "prob_not_DE": EE probability; "bayes_factor": Bayes factor = log(DE probability/EE probability); "denoised_mean1": average of denoised (decoded) counts of group1; "denoised_mean2": average of denoised (decoded) counts of group2; "raw_mean1": average of raw counts of group1; "raw_mean2": average of raw counts of group2. Row names are protein names. Bayes factor and LFC can be used to prioritize DE proteins.
 
 ### train_model:
 
@@ -139,8 +144,9 @@ PARAMETERS:<br/>
 - **protein_ncounts**: numpy array, shape (n_spots, n_proteins), preprocessed protein count matrix. <br/>
 - **protein_raw_counts**: numpy array, shape (n_spots, n_proteins), raw protein count matrix. <br/>
 - **lr**: default = 0.001, learning rate for AdamW optimizer. <br/>
-- **weight_decay**: default = 0.001, weight decay for AdamW optimizer. <br/>
-- **maxiter**: default = 2000, maximum number of iterations. <br/>
+- **weight_decay**: default = 1e-6, weight decay for AdamW optimizer. <br/>
+- **maxiter**: default = 5000, maximum number of iterations. <br/>
+- **patience**: default = 200, Patience for early stopping. <br/>
 - **save_model**: default = True, whether to save the model weights. <br/>
 - **model_weights**: default = "model.pt", file name to save the model weights. <br/>
 - **print_kernel_scale**: default = True, whether to print current kernel scale during training steps. <br/>
