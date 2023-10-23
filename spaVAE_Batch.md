@@ -91,7 +91,7 @@ RETURNS:<br/>
 
 ### differential_expression:
 
-Differential expression (DE) analysis method. DE compares group1 vs group2.
+Differential expression (DE) analysis method. DE compares group1 vs group2 across n batches, denoted as batch0 through batch(n-1).
 
 PARAMETERS:<br/>
 - **group1_idx**: spot index of group 1. <br/>
