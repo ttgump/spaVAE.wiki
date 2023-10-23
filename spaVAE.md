@@ -171,7 +171,7 @@ RETURN:<br/>
 
 ### approximate_posterior_params:
 
-Compute posterior parameters for the current mini-batch data ($\boldsymbol{\mu}_b^l$ and $\boldsymbol{A}_b^l$ in equation (3))
+Compute posterior parameters for the current mini-batch data ($\boldsymbol{\mu}_b^l$ and $\boldsymbol{A}_b^l$ in equation (5))
 
 PARAMETERS:<br/>
 - **index_points_test**: tensor, testing set of auxiliary (location) information. <br/>
@@ -180,8 +180,8 @@ PARAMETERS:<br/>
 - **noise**: tensor, shape (batch, 1), latent variance vector for current dimension, output by the encoder network. <br/>
 
 RETURN:<br/>
-- mean_vector, B: $\boldsymbol{m}_b^l$ and $\boldsymbol{B}_b^l$ in equation (6). <br/>
-- mu_hat, A_hat: $\boldsymbol{\mu}_b^l$ and $\boldsymbol{A}_b^l$ in equation (3). <br/>
+- mean_vector, B: $\boldsymbol{m}_b^l$ and $\boldsymbol{B}_b^l$ in equation (7). <br/>
+- mu_hat, A_hat: $\boldsymbol{\mu}_b^l$ and $\boldsymbol{A}_b^l$ in equation (5). <br/>
 
 ## [kernel.py](https://github.com/ttgump/spaVAE/blob/main/src/spaVAE/kernel.py)
 
