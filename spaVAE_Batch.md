@@ -134,7 +134,7 @@ Sparse variational Gaussian process.
 
 ### kernel_matrix:
 
-Computes GP kernel matrix $K(x, y)$.
+Computes GP kernel matrix $K(x, y)$ for multi-batched data. In this case, first two columns in x and y are spatial locations, and the other columns are one-hot encoded batch IDs.
 
 PARAMETERS:<br/>
 - **x**: tensor, position vector x. <br/>
@@ -146,31 +146,31 @@ RETURN:<br/>
 
 ### variational_loss:
 
-Compute variational loss of Gaussian process ($L_H$ in the equation (2)) for the current mini-batch data.
+Compute variational loss of Gaussian process ($L_H$ in the equation (4)) for the current mini-batch data.
 
 PARAMETERS:<br/>
-- **x**: tensor, shape (batch, 2), auxiliary (location + batch IDs) information for current batch. <br/>
+- **x**: tensor, shape (batch, 2), auxiliary (location) information for current batch. <br/>
 - **y**: tensor, shape (batch, 1), latent mean vector for current dimension, output by the encoder network. <br/>
 - **noise**: tensor, shape (batch, 1), latent variance vector for current dimension, output by the encoder network. <br/>
-- **mu_hat**: tensor, posterior mean for current dimension (equation (3)). <br/>
-- **A_hat**: tensor, (diagonal of) posterior covariance matrix for current dimension (equation (3)). <br/>
+- **mu_hat**: tensor, posterior mean for current dimension (equation (5)). <br/>
+- **A_hat**: tensor, (diagonal of) posterior covariance matrix for current dimension (equation (5)). <br/>
 
 RETURN:<br/>
 - sum_term, KL_term (variational loss = sum term + KL term)
 
 ### approximate_posterior_params:
 
-Compute posterior parameters for the current mini-batch data ($\boldsymbol{\mu}_b^l$ and $\boldsymbol{A}_b^l$ in equation (3))
+Compute posterior parameters for the current mini-batch data ($\boldsymbol{\mu}_b^l$ and $\boldsymbol{A}_b^l$ in equation (5))
 
 PARAMETERS:<br/>
-- **index_points_test**: tensor, testing set of auxiliary (location + batch IDs) information. <br/>
-- **index_points_train**: tensor, training set of auxiliary (location + batch IDs) information. <br/>
+- **index_points_test**: tensor, testing set of auxiliary (location) information. <br/>
+- **index_points_train**: tensor, training set of auxiliary (location) information. <br/>
 - **y**: tensor, shape (batch, 1), latent mean vector for current dimension, output by the encoder network. <br/>
 - **noise**: tensor, shape (batch, 1), latent variance vector for current dimension, output by the encoder network. <br/>
 
 RETURN:<br/>
-- mean_vector, B: $\boldsymbol{m}_b^l$ and $\boldsymbol{B}_b^l$ in equation (6). <br/>
-- mu_hat, A_hat: $\boldsymbol{\mu}_b^l$ and $\boldsymbol{A}_b^l$ in equation (3). <br/>
+- mean_vector, B: $\boldsymbol{m}_b^l$ and $\boldsymbol{B}_b^l$ in equation (7). <br/>
+- mu_hat, A_hat: $\boldsymbol{\mu}_b^l$ and $\boldsymbol{A}_b^l$ in equation (5). <br/>
 
 ## [kernel.py](https://github.com/ttgump/spaVAE/blob/main/src/spaVAE_Batch/kernel.py)
 
