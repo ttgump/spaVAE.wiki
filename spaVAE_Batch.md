@@ -107,7 +107,7 @@ PARAMETERS:<br/>
 - **estimate_pseudocount**: default = True, whether to estimate pseudocount from data. If not, pseudocount = 0.01 <br/>
 
 RETURNS:<br/>
-- Pandas dataframe. Columns are "LFC": estimated group-wise log fold change; "mean_LFC": mean of pairwise log fold change; "median_LFC": median of pairwise log fold change; "sd_LFC": standard deviation of pairwise log fold change; "prob_DE": DE probability; "prob_not_DE": EE probability; "bayes_factor": Bayes factor = log(DE probability/EE probability); "denoised_mean 1 - n": average of denoised (decoded) counts of group1 - groupn; "raw_mean 1 - n": average of raw counts of group1 - groupn. Bayes factor and LFC can be used to prioritize DE genes.
+- Pandas dataframe. Columns are "LFC": estimated group-wise log fold change; "mean_LFC": mean of pairwise log fold change; "median_LFC": median of pairwise log fold change; "sd_LFC": standard deviation of pairwise log fold change; "prob_DE": DE probability; "prob_not_DE": EE probability; "bayes_factor": Bayes factor = log(DE probability/EE probability); "denoised_mean1_batch{0 - (n-1)}": average of denoised (decoded) counts of group1 in batch0 - batch(n-1); "denoised_mean2_batch{0 - (n-1)}": average of denoised (decoded) counts of group2 in batch0 - batch(n-1); "raw_mean1_batch{0 - (n-1)}": average of raw counts of group1 in batch0 - batch(n-1); "raw_mean2_batch{0 - (n-1)}": average of raw counts of group2 in batch0 - batch(n-1). Bayes factor and LFC can be used to prioritize DE genes.
 
 ### train_model:
 
