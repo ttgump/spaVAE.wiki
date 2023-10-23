@@ -116,11 +116,10 @@ PARAMETERS:<br/>
 - **ncounts**: numpy array, shape (n_spots, n_genes), preprocessed count matrix. <br/>
 - **gene_name**: numpy array, shape (n_genes), string array of gene names. <br/>
 - **raw_counts**:  numpy array, shape (n_spots, n_genes), raw count matrix. <br/>
-- **n_samples**: number of samplings of the posterior distribution of latent embedding. The denoised counts are average of the samplings. <br/>
 - **estimate_pseudocount**: default = True, whether to estimate pseudocount from data. If not, pseudocount = 0.05 <br/>
 
 RETURNS:<br/>
-- Pandas dataframe. Columns are "LFC": estimated group-wise log fold change; "mean_LFC": mean of pairwise log fold change; "median_LFC": median of pairwise log fold change; "sd_LFC": standard deviation of pairwise log fold change; "prob_DE": DE probability; "prob_not_DE": EE probability; "bayes_factor": Bayes factor = log(DE probability/EE probability); "denoised_mean1": average of denoised (decoded) counts of group1; "denoised_mean2": average of denoised (decoded) counts of group2; "raw_mean1": average of raw counts of group1; "raw_mean2": average of raw counts of group2. Row names are gene names. LFC can be used to prioritize DE genes.
+- Pandas dataframe. Columns are "LFC": estimated group-wise log fold change; "mean_LFC": mean of pairwise log fold change; "median_LFC": median of pairwise log fold change; "sd_LFC": standard deviation of pairwise log fold change; "prob_DE": DE probability; "prob_not_DE": EE probability; "bayes_factor": Bayes factor = log(DE probability/EE probability); "denoised_mean1": average of denoised (decoded) counts of group1; "denoised_mean2": average of denoised (decoded) counts of group2; "raw_mean1": average of raw counts of group1; "raw_mean2": average of raw counts of group2. Row names are gene names. Bayes factor and LFC can be used to prioritize DE genes.
 
 ### train_model:
 
