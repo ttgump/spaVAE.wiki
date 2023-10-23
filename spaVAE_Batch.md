@@ -121,7 +121,7 @@ PARAMETERS:<br/>
 - **batch**: numpy array, shape (n_spots, n_batches), one-hot encoded batch IDs. <br/>
 - **lr**: default = 0.001, learning rate for AdamW optimizer. <br/>
 - **weight_decay**: default = 1e-6, weight decay for AdamW optimizer. <br/>
-- **batch_size**: default = "auto", mini-batch size. <br/>
+- **batch_size**: default = 512, mini-batch size. <br/>
 - **maxiter**: default = 5000, maximum number of iterations. <br/>
 - **patience**: default = 200, Patience for early stopping. <br/>
 - **save_model**: default = True, whether to save the model weights. <br/>
