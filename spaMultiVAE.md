@@ -25,6 +25,7 @@ Wrap script to run spaMultiVAE model.
 **--Normal_dim:** dimension of the latent standard Gaussian embedding, default = 8.<br/>
 **--gene_decoder_layers:** hidden layer sizes of gene decoder, default = [128].<br/>
 **--protein_decoder_layers:** hidden layer sizes of protein decoder, default = [128].<br/>
+**--dynamicVAE:** whether to use dynamicVAE to tune the value of beta, if setting to false, then beta is fixed to initial value.<br/>
 **--init_beta:** initial coefficient of the KL loss, default = 10.<br/>
 **--min_beta:** minimal coefficient of the KL loss, default = 4.<br/>
 **--max_beta:** maximal coefficient of the KL loss, default = 25. min_beta, max_beta, and KL_loss are used for dynamic VAE algorithm.
